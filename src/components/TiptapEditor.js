@@ -6,7 +6,6 @@ import StarterKit from '@tiptap/starter-kit';
 import Document from '@tiptap/extension-document';
 import Placeholder from '@tiptap/extension-placeholder';
 import TiptapImage from '@tiptap/extension-image';
-import Link from '@tiptap/extension-link';
 import CodeBlockLowlight from '@tiptap/extension-code-block-lowlight';
 import { common, createLowlight } from 'lowlight';
 import './TiptapEditor.css';
@@ -280,10 +279,6 @@ const TiptapEditor = ({ content, onChange }) => {
         },
       }),
       TiptapImage.configure({ inline: false, allowBase64: true }),
-      Link.configure({
-        openOnClick: false,
-        HTMLAttributes: { rel: 'noopener noreferrer', target: '_blank' },
-      }),
       CodeBlockLowlight.configure({ lowlight }),
     ],
     content: content || '<h1></h1><p></p>',

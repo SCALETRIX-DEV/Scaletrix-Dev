@@ -31,6 +31,7 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${manrope.variable} ${inter.variable} ${spaceGrotesk.variable} overflow-x-hidden`}
       suppressHydrationWarning
+      data-scroll-behavior="smooth"
     >
       <head>
         <link

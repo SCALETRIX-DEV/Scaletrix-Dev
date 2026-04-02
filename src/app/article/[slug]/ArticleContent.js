@@ -14,6 +14,7 @@ import "@/components/TiptapEditor.css";
 
 function ArticleContent({ post, recommendedArticles, courseMatch }) {
   const addToast = useToast();
+  const [isMounted, setIsMounted] = useState(false);
   const [progress, setProgress] = useState(0);
   const [toc, setToc] = useState([]);
   const [activeSection, setActiveSection] = useState("");
@@ -35,8 +36,14 @@ function ArticleContent({ post, recommendedArticles, courseMatch }) {
 
   const author = post.author || {};
 
+  // Hydration guard
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   // Initialize bookmark, like state, and comments from localStorage
   useEffect(() => {
+    if (!isMounted) return;
     setBookmarked(localStorage.getItem(`bookmark_${post.slug}`) === "true");
     const wasLiked = localStorage.getItem(`like_${post.slug}`) === "true";
     setLiked(wasLiked);
@@ -248,6 +255,8 @@ function ArticleContent({ post, recommendedArticles, courseMatch }) {
       })
     );
   }
+
+  if (!isMounted) return null;
 
   return (
     <>
@@ -614,7 +623,7 @@ function ArticleContent({ post, recommendedArticles, courseMatch }) {
                   </button>
                 </div>
                 <div className="w-full md:w-1/3 aspect-[4/3] relative rounded-xl overflow-hidden shrink-0 border border-outline/10">
-                  <Image src={courseMatch.image} alt={courseMatch.title} fill className="object-cover" />
+                  <Image src={courseMatch.image} alt={courseMatch.title} fill className="object-cover" sizes="(max-width: 768px) 100vw, 33vw" />
                 </div>
               </section>
             )}

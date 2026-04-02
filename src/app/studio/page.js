@@ -143,11 +143,17 @@ export default function AuthorStudio() {
     courses: false, leadmagnet: false, quiz: false,
     ai: false, author: false, discussion: false, advanced: false,
   });
+  const [isMounted, setIsMounted] = useState(false);
   const toggleSection = (key) => setOpenSections(s => ({ ...s, [key]: !s[key] }));
 
   const fileInputRef = useRef(null);
   const draftTimerRef = useRef(null);
   const authorObj = authors[authorId] || authors["al-editorial"];
+
+  // Hydration guard
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   // ── SEO score ─────────────────────────────────────────────
   const kw = focusKeyword.toLowerCase().trim();
@@ -506,6 +512,8 @@ export default function AuthorStudio() {
   const excerptClass = excerptLen === 0 ? "" : excerptLen < 120 ? "cc-warn" : excerptLen <= 160 ? "cc-good" : "cc-bad";
   const isSaved = saveStatus.startsWith("Saved") || saveStatus.startsWith("Restored");
   const isPublished = saveStatus.includes("Published") || saveStatus.includes("Scheduled");
+
+  if (!isMounted) return null;
 
   return (
     <div className="studio-wrapper">
